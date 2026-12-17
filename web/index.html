@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>GeneScope</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<!-- DNA helix drawn with CSS only. It turns slowly, and turns more as you scroll. -->
+<div class="helix" aria-hidden="true">
+    <div class="drift"><div class="twist">
+        <i style="--n:0"></i>
+        <i style="--n:1"></i>
+        <i style="--n:2"></i>
+        <i style="--n:3"></i>
+        <i style="--n:4"></i>
+        <i style="--n:5"></i>
+        <i style="--n:6"></i>
+        <i style="--n:7"></i>
+        <i style="--n:8"></i>
+        <i style="--n:9"></i>
+        <i style="--n:10"></i>
+        <i style="--n:11"></i>
+        <i style="--n:12"></i>
+        <i style="--n:13"></i>
+        <i style="--n:14"></i>
+        <i style="--n:15"></i>
+        <i style="--n:16"></i>
+        <i style="--n:17"></i>
+    </div></div>
+</div>
+
+<header class="masthead">
+    <!-- Decoration only: DNA letters behind the heading -->
+    <p class="backdrop" aria-hidden="true">
+        ATGGCCATTGTAATGGGCCGCTGAAAGGGTGCCCGATAGATGGCCATTGTAATGGGCCGCTGAAAGGGTGCCCGATAG
+        ATGGCCATTGTAATGGGCCGCTGAAAGGGTGCCCGATAGATGGCCATTGTAATGGGCCGCTGAAAGGGTGCCCGATAG
+        ATGGCCATTGTAATGGGCCGCTGAAAGGGTGCCCGATAGATGGCCATTGTAATGGGCCGCTGAAAGGGTGCCCGATAG
+        ATGGCCATTGTAATGGGCCGCTGAAAGGGTGCCCGATAGATGGCCATTGTAATGGGCCGCTGAAAGGGTGCCCGATAG
+        ATGGCCATTGTAATGGGCCGCTGAAAGGGTGCCCGATAGATGGCCATTGTAATGGGCCGCTGAAAGGGTGCCCGATAG
+        ATGGCCATTGTAATGGGCCGCTGAAAGGGTGCCCGATAGATGGCCATTGTAATGGGCCGCTGAAAGGGTGCCCGATAG
+    </p>
+    <div class="wrap">
+        <nav>
+            <a href="/" class="here">Analyse DNA</a>
+            <a href="/guide">Amino acid guide</a>
+        </nav>
+        <h1>GeneScope</h1>
+        <p class="purpose">Type the letters of a piece of DNA and see which protein
+            building blocks (amino acids) it codes for.</p>
+        <ul class="legend">
+            <li><span class="key fill-a"></span>A adenine</li>
+            <li><span class="key fill-t"></span>T thymine</li>
+            <li><span class="key fill-g"></span>G guanine</li>
+            <li><span class="key fill-c"></span>C cytosine</li>
+        </ul>
+    </div>
+</header>
+
+<main class="wrap">
+
+    <!-- The form sends the sequence to the Java program (PageHandler) -->
+    <form class="panel entry" method="post" action="/analyze">
+        <label for="sequence">DNA sequence</label>
+        <textarea id="sequence" name="sequence" rows="3" spellcheck="false"
+                  autocomplete="off"
+                  placeholder="ATGGCCATTGTAATGGGCCGCTGA">{{SEQUENCE}}</textarea>
+        <p class="small">Use only the letters A, T, G and C.
+            Spaces and line breaks are ignored.</p>
+        <div class="actions">
+            <button type="submit" name="action" value="analyse"
+                    class="primary">Analyse sequence</button>
+            <button type="submit" name="action" value="sample">Load sample sequence</button>
+        </div>
+    </form>
+
+    <!-- Java replaces the next line with the result -->
+    {{RESULT}}
+
+</main>
+
+<footer class="wrap">
+    <p>GeneScope uses the standard genetic code and reads the forward strand
+        from the first ATG. New to DNA? Read the <a href="/guide">guide</a>.</p>
+</footer>
+
+</body>
+</html>
